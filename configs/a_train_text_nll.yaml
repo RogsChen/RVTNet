@@ -1,0 +1,56 @@
+# run_a_train_text_nll.py: training and validation-NLL calibration settings.
+# Supported datasets: river, farmland, hermiston.
+data:
+  dataset: river
+  root: data
+device: auto
+mode: patch
+model:
+  factory: models.v5_pairdelta_edge_textinfer:build_model
+  output_type: logits
+output:
+  root: outputs
+train:
+  batch_size: 128
+  epochs: 100
+  gamma: 0.9
+  infer_batch: 2048
+  lr: 0.0001
+  patch_size: 3
+  seeds:
+  - 40
+  step_size: 30
+  train_ratio: 0.01
+  val_every: 10
+  val_ratio: 0.01
+  weight_decay: 0.0
+text_aux:
+  tokenizer: clip
+  context_length: 77
+  text_dim: 64
+  semantic_dim: 128
+  d_state: 16
+  templates_per_class: 1
+  temperature: 0.1
+  relation_pool: center
+  lambda_align: 0.3
+  lambda_recon: 0.0
+  replace_ratio: 0.8
+  warmup_epochs: 10
+  random_text_seed: 20261021
+pair_delta:
+  enabled: true
+  hidden_dim: 16
+  max_offset: 0.5
+  init_seed_offset: 130363
+  use_edge_content: true
+experiment: a_train_text_nll
+# Generate missing seed splits once; reuse and validate existing split files.
+require_existing_splits: false
+calibration:
+  alpha_step: 0.01
+  temperature: 0.1
+  val_batch_size: null
+  infer_batch: null
+  save_maps: true
+  output_subdir: text_inference_nll
